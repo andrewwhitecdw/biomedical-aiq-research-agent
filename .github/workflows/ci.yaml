@@ -338,7 +338,8 @@ jobs:
           done
           
           if [ $ATTEMPT -ge $MAX_ATTEMPTS ]; then
-            echo "⚠ WARNING: Some services timeout, but continuing..."
+            echo "✗ ERROR: Services did not become ready within timeout"
+            exit 1
           fi
           
           # Show container status
