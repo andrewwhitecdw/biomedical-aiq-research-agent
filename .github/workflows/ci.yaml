@@ -454,7 +454,8 @@ jobs:
           docker compose -f rag/deploy/compose/docker-compose-rag-server.yaml down 2>/dev/null || true
           docker compose -f rag/deploy/compose/docker-compose-ingestor-server.yaml down 2>/dev/null || true
           docker compose -f rag/deploy/compose/vectordb.yaml down 2>/dev/null || true
-          docker stop $(docker ps -aq) 2>/dev/null || true
+          # Avoid killing unrelated containers on shared self-hosted runners.
+          # Project containers are stopped by the docker compose down commands above.
           echo "✓ Cleanup completed"
 
   # ============================================
