@@ -268,7 +268,16 @@ jobs:
         run: |
           echo "Replacing API key placeholders in notebook..."
           # Replace hardcoded placeholder with actual API key value
-          sed -i "s|nvapi-your-api-key|${NVIDIA_API_KEY}|g" notebooks/get_started_nvidia_api.ipynb
+          python3 - <<'PY'
+          import json, os
+          key = os.environ["NVIDIA_API_KEY"]
+          path = "notebooks/get_started_nvidia_api.ipynb"
+          with open(path) as f:
+              notebook = f.read()
+          notebook = notebook.replace("nvapi-your-api-key", key)
+          with open(path, "w") as f:
+              f.write(notebook)
+          PY
           echo "✓ Notebook preprocessed"
 
       - name: Execute Notebook - Deploy Biomedical AI-Q
