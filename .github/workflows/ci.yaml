@@ -393,10 +393,12 @@ jobs:
           
           # Copy notebook HTML output with expected name for tests
           NOTEBOOK_HTML=$(ls notebook_output/*.html 2>/dev/null | head -1)
-          if [ -n "$NOTEBOOK_HTML" ]; then
-            cp "$NOTEBOOK_HTML" notebook_output/biomedical_get_started_nvidia_api.html
-            echo "✓ Notebook HTML prepared: $NOTEBOOK_HTML -> biomedical_get_started_nvidia_api.html"
+          if [ -z "$NOTEBOOK_HTML" ]; then
+            echo "✗ ERROR: No notebook HTML output found"
+            exit 1
           fi
+          cp "$NOTEBOOK_HTML" notebook_output/biomedical_get_started_nvidia_api.html
+          echo "✓ Notebook HTML prepared: $NOTEBOOK_HTML -> biomedical_get_started_nvidia_api.html"
           
           ls -la notebook_output/
 
